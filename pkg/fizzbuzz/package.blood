@@ -1,0 +1,5 @@
+Package {
+    name: "fizzbuzz"
+    version: "0.1.0"
+    entry: "fizzbuzz.main"
+}

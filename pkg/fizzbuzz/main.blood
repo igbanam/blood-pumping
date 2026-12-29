@@ -1,0 +1,19 @@
+namespace fizzbuzz
+
+pub fn main() needs {
+    std.sys.Stdio
+} fails {
+    std.Overflow,
+    std.Malformed,
+    std.io.TooLong,
+    std.sys.IoError
+} {
+    let r = std.io.StdinLineReader.new(std.io.Options.default())
+    let o = std.io.StdoutWriter.new()
+
+    let line = r.next_line()? ?? "100"
+    let n = std.num.parse_u64(line)?
+
+    o.write_str(fzbz(n))?
+    o.finish()?
+}

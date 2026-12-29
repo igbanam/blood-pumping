@@ -1,0 +1,21 @@
+namespace fizzbuzz
+
+pub fn fzbz(n: u64) -> str {
+    let acc: str = ""
+    for i in 1..=n {
+        let s: str =
+            if i % 15 == 0 { "fizzbuzz" }
+            else if i % 5 == 0  { "buzz" }
+            else if i % 3 == 0  { "fizz" }
+            else { "$i" }
+        acc = "$acc$s"
+        if i != n { acc = "$acc " }
+    }
+    acc = "$acc\n"
+    return acc
+}
+
+
+test "..3" {
+    assert fzbz(3) == "1 2 fizz\n"
+}
